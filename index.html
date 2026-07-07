@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen, a Friend | Premium Stationery & Printing Shop</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f4f7fb',
+                            100: '#e8eff7',
+                            500: '#2563eb', // Blue Accent
+                            600: '#1d4ed8',
+                            800: '#1e3a8a',
+                            900: '#0f172a', // Slate/Dark Blue
+                        },
+                        amberAccent: {
+                            500: '#f59e0b',
+                            600: '#d97706'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @keyframes toast-in {
+            0% { transform: translateY(1rem); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .toast-animate {
+            animation: toast-in 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-brand-50 text-brand-900 font-sans min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-brand-900 text-white text-xs py-2 px-4 text-center font-medium tracking-wide">
+        📍 Located at Vikas Gruh Road, Jamnagar | Call Us: <a href="tel:+919876543210" class="hover:underline text-amber-400">+91-9876543210</a>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-brand-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#home" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-brand-800 flex items-center justify-center text-white shadow-md shadow-brand-500/20 transform group-hover:scale-105 transition-transform">
+                    <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-brand-900 group-hover:text-brand-600 transition-colors">Pen, a Friend</h1>
+                    <p class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Stationery & Print Studio</p>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600">
+                <a href="#home" class="hover:text-brand-600 transition-colors">Home</a>
+                <a href="#products" class="hover:text-brand-600 transition-colors">Stationery Shop</a>
+                <a href="#printing" class="hover:text-brand-600 transition-colors">Print Copy Services</a>
+                <a href="#contact" class="hover:text-brand-600 transition-colors">Find Us</a>
+            </nav>
+
+            <!-- Actions (Cart Trigger) -->
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleCartModal()" class="relative flex items-center space-x-2 bg-brand-50 hover:bg-brand-100 text-brand-800 font-semibold px-4 py-2 rounded-xl transition-all border border-brand-100">
+                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                    <span class="text-sm hidden sm:inline">My Basket</span>
+                    <span id="cart-badge" class="absolute -top-2 -right-2 bg-amberAccent-500 text-white font-bold text-xs w-5 h-5 flex items-center justify-center rounded-full border-2 border-white hidden">0</span>
+                </button>
+                <a href="#order-now" class="hidden sm:inline-flex bg-brand-600 hover:bg-brand-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg shadow-brand-600/15 hover:shadow-brand-600/25">
+                    Order Online
+                </a>
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-slate-600 hover:text-brand-900">
+                    <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-brand-100 px-4 py-4 space-y-3">
+            <a href="#home" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-brand-600 font-semibold text-sm">Home</a>
+            <a href="#products" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-brand-600 font-semibold text-sm">Stationery Shop</a>
+            <a href="#printing" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-brand-600 font-semibold text-sm">Print Copy Services</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block text-slate-600 hover:text-brand-600 font-semibold text-sm">Find Us</a>
+            <a href="#order-now" onclick="toggleMobileMenu()" class="block w-full text-center bg-brand-600 text-white font-semibold py-2.5 rounded-xl text-sm">Order Online</a>
+        </div>
+    </header>
+
+    <!-- HERO & SLIDER SECTION -->
+    <section id="home" class="relative bg-gradient-to-b from-brand-100 via-brand-50/30 to-white pt-8 pb-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Hero Copy -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="inline-flex items-center space-x-2 bg-brand-100 text-brand-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Your Local School & Office Companion</span>
+                </div>
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-brand-900 leading-tight">
+                    Every word matters. <br>
+                    <span class="font-serif italic text-brand-600 font-normal">Every page counts.</span>
+                </h2>
+                <p class="text-slate-600 text-lg leading-relaxed max-w-lg">
+                    Discover a beautifully curated selection of fine pens, premium school supplies, academic reference guides, and magical children’s story books right in Jamnagar. 
+                </p>
+                
+                <!-- Quick Features -->
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                    <div class="flex items-start space-x-3">
+                        <div class="p-2 bg-white rounded-lg shadow-sm border border-brand-100 text-brand-600">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-brand-900">Academic & Story</h4>
+                            <p class="text-xs text-slate-500">Books for all age groups</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="p-2 bg-white rounded-lg shadow-sm border border-brand-100 text-brand-600">
+                            <i data-lucide="printer" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-brand-900">High-Speed Print</h4>
+                            <p class="text-xs text-slate-500">Color & B&W xerox</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#products" class="bg-brand-800 hover:bg-brand-900 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-lg flex items-center space-x-2">
+                        <span>Explore Shop</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#printing" class="bg-white border border-brand-100 hover:bg-brand-50 text-slate-700 font-bold px-6 py-3 rounded-xl transition-all shadow-sm flex items-center space-x-2">
+                        <i data-lucide="calculator" class="w-4 h-4"></i>
+                        <span>Print Price Calculator</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Beautiful Stationery Slider -->
+            <div class="lg:col-span-7 relative">
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-brand-900/10 border border-white aspect-[16/10] bg-slate-100">
+                    
+                    <!-- Slider Container -->
+                    <div id="slider" class="relative w-full h-full flex transition-transform duration-700 ease-in-out">
+                        <!-- Slide 1: Pens & Writing Materials -->
+                        <div class="min-w-full h-full relative">
+                            <img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=1200&q=80" alt="Premium Pens and Pencils" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=1200&q=80'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-6 sm:p-10 text-white">
+                                <span class="bg-amberAccent-500 text-brand-900 text-[10px] uppercase font-extrabold tracking-widest px-2.5 py-1 rounded-full self-start mb-2">Must-Haves</span>
+                                <h3 class="text-xl sm:text-2xl font-bold">Premium Pens & Writing Essentials</h3>
+                                <p class="text-sm text-slate-200 mt-1 max-w-md hidden sm:block">Find classic fountain pens, smooth ballpoints, and sturdy drawing pencils for your tasks.</p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2: Academic & Story Books -->
+                        <div class="min-w-full h-full relative">
+                            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=80" alt="Academic and Kids Story Books" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=1200&q=80'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-6 sm:p-10 text-white">
+                                <span class="bg-blue-500 text-white text-[10px] uppercase font-extrabold tracking-widest px-2.5 py-1 rounded-full self-start mb-2">Books Library</span>
+                                <h3 class="text-xl sm:text-2xl font-bold">School Guides & Children's Story Books</h3>
+                                <p class="text-sm text-slate-200 mt-1 max-w-md hidden sm:block">Wide selection of curricular syllabi and interactive illustrations to spark young imaginations.</p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3: Office & High Speed Xerox -->
+                        <div class="min-w-full h-full relative">
+                            <img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=1200&q=80" alt="Office and School Stationery Items" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-6 sm:p-10 text-white">
+                                <span class="bg-emerald-500 text-white text-[10px] uppercase font-extrabold tracking-widest px-2.5 py-1 rounded-full self-start mb-2">Smart Services</span>
+                                <h3 class="text-xl sm:text-2xl font-bold">Document Print, Xerox & Bound Copies</h3>
+                                <p class="text-sm text-slate-200 mt-1 max-w-md hidden sm:block">Crisp black & white pages or high-gamut full-color printing delivered quickly with attention to quality.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide Controls -->
+                    <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-md text-white flex items-center justify-center transition-all">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-md text-white flex items-center justify-center transition-all">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Indicators -->
+                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
+                        <span onclick="setSlide(0)" class="slide-dot w-2 h-2 rounded-full cursor-pointer bg-white/40 hover:bg-white transition-colors"></span>
+                        <span onclick="setSlide(1)" class="slide-dot w-2 h-2 rounded-full cursor-pointer bg-white/40 hover:bg-white transition-colors"></span>
+                        <span onclick="setSlide(2)" class="slide-dot w-2 h-2 rounded-full cursor-pointer bg-white/40 hover:bg-white transition-colors"></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PRODUCT CATALOG & FILTER SYSTEM -->
+    <section id="products" class="py-16 bg-white border-y border-brand-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-brand-900 tracking-tight">Our Curated Stationery Catalog</h2>
+                    <p class="text-slate-500 mt-2 text-sm max-w-md">Explore high-quality stationery items ideal for students, office workers, teachers, and creative professionals.</p>
+                </div>
+                
+                <!-- Category Filters -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0">
+                    <button onclick="filterProducts('all')" class="cat-btn active bg-brand-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all">
+                        All Items
+                    </button>
+                    <button onclick="filterProducts('pens-pencils')" class="cat-btn bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs font-bold px-4 py-2.5 rounded-xl transition-all">
+                        Pens & Pencils
+                    </button>
+                    <button onclick="filterProducts('books')" class="cat-btn bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs font-bold px-4 py-2.5 rounded-xl transition-all">
+                        Books (Academic & Kids)
+                    </button>
+                    <button onclick="filterProducts('essentials')" class="cat-btn bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs font-bold px-4 py-2.5 rounded-xl transition-all">
+                        Office & School
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Products dynamically inserted via JS to make dynamic state easy -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PRINT COPYING SERVICES SECTION -->
+    <section id="printing" class="py-16 bg-brand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Printing Copy -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center space-x-2 bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                        <span>High Quality Print Copying</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-900">
+                        Print Your Files on Demand
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Need documents or worksheets printed for class or office presentation? Send us your file links or brief descriptions, choose color modes, and pick them up at our Jamnagar counter or opt for swift local delivery!
+                    </p>
+
+                    <!-- Rate Card -->
+                    <div class="bg-white rounded-2xl p-6 border border-brand-100/80 shadow-md shadow-brand-900/5 space-y-4">
+                        <h4 class="font-bold text-sm text-slate-800 uppercase tracking-widest border-b border-brand-50 pb-2">Printing Rate Card</h4>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-slate-600 flex items-center"><span class="w-2 h-2 rounded-full bg-slate-400 mr-2"></span> Black & White Copy</span>
+                            <span class="font-extrabold text-brand-900 text-right">₹ 2.00 <span class="text-slate-400 text-xs font-normal">/ page</span></span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-slate-600 flex items-center"><span class="w-2 h-2 rounded-full bg-indigo-500 mr-2"></span> Color Copy</span>
+                            <span class="font-extrabold text-brand-900 text-right">₹ 10.00 <span class="text-slate-400 text-xs font-normal">/ page</span></span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-slate-600 flex items-center"><span class="w-2 h-2 rounded-full bg-amber-500 mr-2"></span> Double-Sided Discount</span>
+                            <span class="font-semibold text-emerald-600">Apply Automatically!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Print Cost Calculator Widget -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl p-8 border border-brand-100 shadow-xl space-y-6">
+                        <h3 class="text-xl font-extrabold text-brand-900 flex items-center">
+                            <i data-lucide="calculator" class="w-5 h-5 text-brand-500 mr-2"></i>
+                            Estimate Print Copy Cost
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Page count -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Total Pages</label>
+                                <div class="relative">
+                                    <input type="number" id="calc-pages" min="1" value="10" oninput="calculatePrintCost()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 pl-10 focus:ring-2 focus:ring-brand-500 focus:outline-none font-bold text-slate-800">
+                                    <i data-lucide="files" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                </div>
+                            </div>
+
+                            <!-- Document Style Selection -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Print Color Style</label>
+                                <select id="calc-type" onchange="calculatePrintCost()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:outline-none font-semibold text-slate-800">
+                                    <option value="bw">Black & White (₹2 / page)</option>
+                                    <option value="color">Full Color (₹10 / page)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Layout (Single / Double Sided) -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Sided Option</label>
+                                <select id="calc-sided" onchange="calculatePrintCost()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:outline-none font-semibold text-slate-800">
+                                    <option value="single">Single-Sided</option>
+                                    <option value="double">Double-Sided (10% Discount)</option>
+                                </select>
+                            </div>
+
+                            <!-- Number of Booklets -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 font-sans">Number of Copies</label>
+                                <div class="relative">
+                                    <input type="number" id="calc-copies" min="1" value="1" oninput="calculatePrintCost()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 pl-10 focus:ring-2 focus:ring-brand-500 focus:outline-none font-bold text-slate-800">
+                                    <i data-lucide="layers" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Result banner -->
+                        <div class="bg-gradient-to-r from-brand-50 to-indigo-50/50 rounded-2xl p-5 border border-brand-100 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase font-bold tracking-wide">Estimated Cost</p>
+                                <p class="text-3xl font-extrabold text-brand-900 mt-1">₹<span id="calculated-total">20.00</span></p>
+                            </div>
+                            <button onclick="addPrintJobToCart()" class="bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs py-3 px-5 rounded-xl transition-all shadow-md flex items-center space-x-2">
+                                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                <span>Add to Order List</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOPPING ORDER FORM + CART SYNC -->
+    <section id="order-now" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-600 font-extrabold text-xs uppercase tracking-widest">Get it Picked or Delivered</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-900 tracking-tight mt-1">Place Your Order</h2>
+                <p class="text-slate-500 mt-3">Ready to order? Confirm items in your basket below, provide your details, and submit! We will prepare everything instantly.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Checkout Form -->
+                <div class="lg:col-span-7 bg-brand-50 p-8 rounded-3xl border border-brand-100/70">
+                    <h3 class="text-xl font-bold text-brand-900 mb-6 flex items-center">
+                        <span class="w-7 h-7 bg-brand-800 text-white font-bold text-xs flex items-center justify-center rounded-lg mr-3">1</span>
+                        <span>Contact & Delivery Details</span>
+                    </h3>
+
+                    <form id="checkout-form" onsubmit="handlePlaceOrder(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Your Full Name <span class="text-red-500">*</span></label>
+                                <input type="text" id="customer-name" required placeholder="John Doe" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:outline-none text-slate-800">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Phone Number <span class="text-red-500">*</span></label>
+                                <input type="tel" id="customer-phone" required placeholder="+91 98765 43210" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:outline-none text-slate-800">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Email Address</label>
+                            <input type="email" id="customer-email" placeholder="john@example.com" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:outline-none text-slate-800">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Order Pickup / Delivery Mode <span class="text-red-500">*</span></label>
+                                <select id="shipping-method" onchange="toggleAddressField()" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:outline-none font-semibold text-slate-800">
+                                    <option value="pickup">Self-Pickup at Jamnagar Shop</option>
+                                    <option value="delivery">Home Delivery (Jamnagar local)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Preferred Handover Time</label>
+                                <input type="datetime-local" id="handover-time" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:outline-none text-slate-800">
+                            </div>
+                        </div>
+
+                        <div id="address-block" class="hidden">
+                            <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Jamnagar Delivery Address <span class="text-red-500">*</span></label>
+                            <textarea id="delivery-address" rows="3" placeholder="Apartment / Street / Landmarks in Jamnagar" class="w-full bg-white border border-slate-200 rounded-xl p-4 focus:ring-2 focus:ring-brand-500 focus:outline-none text-slate-800"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Special Instructions or Custom Printing Notes</label>
+                            <textarea id="order-notes" rows="3" placeholder="List details for custom prints, book edition preferences, file links, etc..." class="w-full bg-white border border-slate-200 rounded-xl p-4 focus:ring-2 focus:ring-brand-500 focus:outline-none text-slate-800"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-extrabold text-md py-4 rounded-xl transition-all shadow-lg hover:shadow-brand-800/20 flex items-center justify-center space-x-2">
+                            <i data-lucide="check-square" class="w-5 h-5"></i>
+                            <span>Confirm & Place Order (₹<span id="form-btn-total">0</span>)</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Live Summary Basket -->
+                <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-3xl p-6 space-y-6">
+                    <div class="flex justify-between items-center pb-4 border-b border-slate-200">
+                        <h3 class="text-xl font-bold text-brand-900 flex items-center">
+                            <span class="w-7 h-7 bg-brand-800 text-white font-bold text-xs flex items-center justify-center rounded-lg mr-3">2</span>
+                            <span>Selected Items</span>
+                        </h3>
+                        <button onclick="clearAllCart()" class="text-xs font-bold text-red-600 hover:underline">Clear Basket</button>
+                    </div>
+
+                    <!-- Cart Item Rows Container -->
+                    <div id="cart-summary-list" class="space-y-4 max-h-[350px] overflow-y-auto custom-scrollbar pr-1">
+                        <!-- Dynamic Cart Entries -->
+                    </div>
+
+                    <!-- Receipt Calculations -->
+                    <div class="border-t border-slate-200 pt-4 space-y-2">
+                        <div class="flex justify-between text-slate-600 text-sm">
+                            <span>Subtotal</span>
+                            <span class="font-semibold text-brand-900">₹<span id="summary-subtotal">0.00</span></span>
+                        </div>
+                        <div class="flex justify-between text-slate-600 text-sm">
+                            <span>Delivery Service Charge</span>
+                            <span id="summary-delivery-charge" class="font-semibold text-brand-900">₹0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center text-brand-900 font-extrabold text-lg pt-2 border-t border-dashed border-slate-300">
+                            <span>Total Payable</span>
+                            <span>₹<span id="summary-total">0.00</span></span>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200/60 text-xs text-amber-900 flex items-start space-x-3">
+                        <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                        <p class="leading-relaxed"><strong>Payment on Handover:</strong> Pay with cash, GPAY, or PhonePe UPI QR code when picking up your package or during home delivery.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOP INFRASTRUCTURE & CONTACT (JAMNAGAR OUTLET) -->
+    <section id="contact" class="py-16 bg-brand-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.15),transparent_45%)]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Contact info -->
+                <div class="lg:col-span-6 space-y-8">
+                    <div>
+                        <span class="text-amber-400 font-extrabold text-xs uppercase tracking-widest">Pen, a Friend Jamnagar</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Visit our Store Today</h2>
+                        <p class="text-slate-300 mt-3 leading-relaxed">
+                            Bring your printing files, school books requirements, office checklists, or children's gift guides. Walk directly into our shop located right in the heart of Jamnagar.
+                        </p>
+                    </div>
+
+                    <!-- Key details blocks -->
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-amber-400 shrink-0 border border-white/20">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-md">Shop Address</h4>
+                                <p class="text-sm text-slate-300 leading-relaxed mt-1">
+                                    Vikas Gruh Road, Opp. DKV College,<br>
+                                    Jamnagar - 361004, Gujarat, India.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-amber-400 shrink-0 border border-white/20">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-md">Telephone / Mobile Support</h4>
+                                <p class="text-sm text-slate-300 mt-1">
+                                    <a href="tel:+919876543210" class="hover:underline hover:text-white transition-colors">+91-9876543210</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-amber-400 shrink-0 border border-white/20">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-md">Email Support</h4>
+                                <p class="text-sm text-slate-300 mt-1">
+                                    <a href="mailto:infor@penfriend.in" class="hover:underline hover:text-white transition-colors">infor@penfriend.in</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stylized Interactive Map and Hours Card -->
+                <div class="lg:col-span-6 bg-white/5 border border-white/10 p-8 rounded-3xl backdrop-blur-sm space-y-6">
+                    <h3 class="text-xl font-bold flex items-center">
+                        <i data-lucide="clock" class="w-5 h-5 text-amber-400 mr-2.5"></i>
+                        <span>Operating Hours</span>
+                    </h3>
+                    
+                    <div class="divide-y divide-white/10">
+                        <div class="flex justify-between py-2 text-sm text-slate-300">
+                            <span>Monday – Saturday</span>
+                            <span class="font-semibold text-white">09:00 AM – 09:00 PM</span>
+                        </div>
+                        <div class="flex justify-between py-2 text-sm text-slate-300">
+                            <span>Sunday</span>
+                            <span class="font-semibold text-white">10:00 AM – 02:00 PM</span>
+                        </div>
+                    </div>
+
+                    <!-- Custom Interactive Location Map placeholder with styling -->
+                    <div class="relative bg-slate-800 rounded-2xl overflow-hidden p-6 text-center border border-white/10">
+                        <div class="absolute inset-0 bg-cover bg-center opacity-25" style="background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=600&q=80')"></div>
+                        <div class="relative z-10 py-6 space-y-3">
+                            <div class="inline-flex p-3 bg-brand-500 rounded-full text-white mx-auto shadow-lg">
+                                <i data-lucide="navigation" class="w-6 h-6 animate-bounce"></i>
+                            </div>
+                            <h4 class="font-bold text-white text-lg">Opposite DKV College</h4>
+                            <p class="text-xs text-slate-300 max-w-sm mx-auto">Click below to open default navigation instructions directly in Google Maps.</p>
+                            <a href="https://maps.google.com/?q=Vikas+Gruh+Road,+Opp+DKV+College,+Jamnagar+361004" target="_blank" rel="noopener" class="inline-block bg-white hover:bg-slate-100 text-brand-900 text-xs font-bold py-2.5 px-6 rounded-xl transition-all">
+                                Open in Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-900 border-t border-white/10 py-10 px-4 sm:px-6 lg:px-8 text-center text-sm text-slate-400">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center space-x-2">
+                <span class="text-white font-bold">Pen, a Friend</span>
+                <span>© 2026. All rights reserved.</span>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#home" class="hover:text-white transition-colors">Home</a>
+                <a href="#products" class="hover:text-white transition-colors">Shop Catalog</a>
+                <a href="#printing" class="hover:text-white transition-colors">Print Services</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SIDE BAR CART MODAL -->
+    <div id="cart-modal" class="fixed inset-0 z-50 bg-brand-900/40 backdrop-blur-sm flex justify-end transition-opacity duration-300 opacity-0 pointer-events-none">
+        <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col p-6 transition-transform duration-300 translate-x-full relative">
+            <button onclick="toggleCartModal()" class="absolute top-6 right-6 text-slate-400 hover:text-brand-900 p-2">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+
+            <h3 class="text-xl font-bold text-brand-900 flex items-center mb-6">
+                <i data-lucide="shopping-bag" class="w-5 h-5 mr-2 text-brand-600"></i>
+                <span>Your Selected Stationery</span>
+            </h3>
+
+            <!-- Scrollable container -->
+            <div id="cart-modal-list" class="flex-1 overflow-y-auto space-y-4 pr-1 custom-scrollbar">
+                <!-- Cart rows inside modal -->
+            </div>
+
+            <!-- Totals & Actions -->
+            <div class="border-t border-slate-100 pt-6 space-y-4">
+                <div class="flex justify-between items-center font-bold text-lg text-brand-900">
+                    <span>Est. Total Due:</span>
+                    <span>₹<span id="modal-total">0.00</span></span>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="toggleCartModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-xl text-sm text-center">
+                        Keep Shopping
+                    </button>
+                    <a href="#order-now" onclick="toggleCartModal()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-xl text-sm text-center flex items-center justify-center space-x-1.5">
+                        <span>Place Order</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION CUSTOM TOAST CONTAINER -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+    <!-- CUSTOM RECEIPT MODAL ON SUCCESSFUL SUBMISSION -->
+    <div id="receipt-modal" class="fixed inset-0 z-50 bg-brand-900/60 backdrop-blur-md flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden transform scale-95 transition-transform duration-300" id="receipt-card">
+            <!-- Header Banner -->
+            <div class="bg-gradient-to-r from-brand-800 to-indigo-900 p-6 text-white text-center space-y-2 relative">
+                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-2 text-emerald-300">
+                    <i data-lucide="check-circle" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-2xl font-bold font-serif">Order Successfully Placed!</h3>
+                <p class="text-xs text-indigo-200 tracking-wider">ORDER RECEIPT — PEN, A FRIEND, JAMNAGAR</p>
+                <button onclick="closeReceiptModal()" class="absolute top-4 right-4 text-white/60 hover:text-white p-2">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Receipt Content -->
+            <div class="p-6 space-y-4">
+                <div class="grid grid-cols-2 gap-4 text-xs text-slate-500 border-b border-slate-100 pb-3">
+                    <div>
+                        <span class="font-bold text-slate-400 block uppercase">CUSTOMER</span>
+                        <span class="font-semibold text-slate-800 text-sm" id="receipt-cust-name">John Doe</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-slate-400 block uppercase">PHONE</span>
+                        <span class="font-semibold text-slate-800 text-sm" id="receipt-cust-phone">+91 9876543210</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-slate-400 block uppercase">ORDER TYPE</span>
+                        <span class="font-bold text-brand-600 text-sm" id="receipt-cust-method">Pickup</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-slate-400 block uppercase">HANDOVER TIME</span>
+                        <span class="font-semibold text-slate-800 text-sm" id="receipt-cust-time">Immediate</span>
+                    </div>
+                </div>
+
+                <!-- Cart Summary Block inside Receipt -->
+                <div class="space-y-2">
+                    <h4 class="font-bold text-xs text-slate-400 uppercase tracking-widest">Ordered Items</h4>
+                    <div id="receipt-items" class="max-h-[160px] overflow-y-auto custom-scrollbar space-y-2 text-sm pr-1">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+
+                <!-- Subtotals -->
+                <div class="bg-brand-50 rounded-2xl p-4 space-y-1.5 border border-brand-100 text-sm">
+                    <div class="flex justify-between text-slate-500">
+                        <span>Merchandise Subtotal</span>
+                        <span>₹<span id="receipt-subtotal">0.00</span></span>
+                    </div>
+                    <div class="flex justify-between text-slate-500">
+                        <span>Handover / Handling</span>
+                        <span id="receipt-delivery">₹0.00</span>
+                    </div>
+                    <div class="flex justify-between font-extrabold text-brand-900 text-base pt-2 border-t border-slate-200">
+                        <span>Total Paid/Payable</span>
+                        <span>₹<span id="receipt-grandtotal">0.00</span></span>
+                    </div>
+                </div>
+
+                <!-- Next steps advisory -->
+                <div class="text-xs text-slate-500 text-center bg-amber-50 p-3 rounded-xl border border-amber-200/50">
+                    Our shop attendant will call you shortly to confirm stock setup. For urgent inquiries or immediate file sharing for prints, please mention Order ID: <strong class="text-brand-800">PAF-#<span id="receipt-id">1234</span></strong>
+                </div>
+            </div>
+
+            <!-- Print Receipt / Close -->
+            <div class="p-4 bg-slate-50 border-t border-slate-100 flex gap-2">
+                <button onclick="window.print()" class="flex-1 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold py-3 rounded-xl text-xs flex items-center justify-center space-x-2">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>Print Receipt</span>
+                </button>
+                <button onclick="closeReceiptModal()" class="flex-1 bg-brand-800 hover:bg-brand-900 text-white font-bold py-3 rounded-xl text-xs">
+                    Okay, Thank You!
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // STATIC PRODUCT SELECTIONS
+        const PRODUCTS = [
+            { id: 'p1', name: 'Premium Fountain Pen', price: 450, category: 'pens-pencils', rating: 4.8, image: 'https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=400&q=80', description: 'Graceful calligraphy ink pen with custom medium nib.' },
+            { id: 'p2', name: 'Premium Gel Pen (Pack of 5)', price: 150, category: 'pens-pencils', rating: 4.6, image: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=400&q=80', description: 'Smudge-proof smooth blue inks ideal for school exams.' },
+            { id: 'p3', name: 'Aesthetic Pastel Highlighters', price: 120, category: 'pens-pencils', rating: 4.7, image: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=400&q=80', description: 'Pack of 6 delightful pastel colors for textbook reading.' },
+            { id: 'p4', name: 'Artist Sketching Pencils Set', price: 299, category: 'pens-pencils', rating: 4.9, image: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=400&q=80', description: 'Grades 2B to 8B premium wooden graphite draw tools.' },
+            { id: 'p5', name: 'Grade 10 Maths Reference Book', price: 499, category: 'books', rating: 4.5, image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=400&q=80', description: 'Full syllabus textbook with practice worksheets.' },
+            { id: 'p6', name: 'Adventures of Rusty Story Book', price: 199, category: 'books', rating: 4.7, image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=400&q=80', description: 'Captivating children short-story illustrations by classic authors.' },
+            { id: 'p7', name: 'Fairy Tales Illustrated Edition', price: 249, category: 'books', rating: 4.8, image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=400&q=80', description: 'Hardcover compilation with colorful premium graphics.' },
+            { id: 'p8', name: 'Leather Journal Notebook (A5)', price: 349, category: 'essentials', rating: 4.9, image: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=400&q=80', description: '120 GSM handmade papers perfect for premium journaling.' },
+            { id: 'p9', name: 'Executive Wooden Desk Organizer', price: 599, category: 'essentials', rating: 4.6, image: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=400&q=80', description: 'Multi-slot pen stand and notepad storage holder.' },
+            { id: 'p10', name: 'Mathematical Geometry Box Set', price: 180, category: 'essentials', rating: 4.4, image: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=400&q=80', description: 'Rust-free steel dividers and protective protective casing.' },
+        ];
+
+        // CART STATE
+        let cart = [];
+        let sliderIndex = 0;
+        const totalSlides = 3;
+
+        // LOAD ENGINE
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+            calculatePrintCost();
+            updateCartUI();
+            
+            // Slider Autoplay Init
+            setInterval(() => {
+                nextSlide();
+            }, 5000);
+
+            // Init icons
+            lucide.createIcons();
+        });
+
+        // TOAST NOTIFICATIONS (No raw alert allowed)
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast-animate flex items-center space-x-3 bg-brand-900 border-l-4 ${type === 'success' ? 'border-emerald-500' : 'border-amber-500'} text-white px-5 py-3.5 rounded-xl shadow-xl font-bold text-sm pointer-events-auto`;
+            
+            let iconMarkup = type === 'success' ? `<i data-lucide="check" class="w-4.5 h-4.5 text-emerald-400"></i>` : `<i data-lucide="alert-triangle" class="w-4.5 h-4.5 text-amber-400"></i>`;
+            toast.innerHTML = `
+                ${iconMarkup}
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            lucide.createIcons({attrs: {class: "w-4.5 h-4.5"}});
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // MOBILE MENU TOGGLE
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.setAttribute('data-lucide', 'menu');
+            } else {
+                icon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        }
+
+        // SLIDER FUNCTIONS
+        function setSlide(index) {
+            sliderIndex = index;
+            const slider = document.getElementById('slider');
+            slider.style.transform = `translateX(-${sliderIndex * 100}%)`;
+            
+            // Update dots
+            const dots = document.querySelectorAll('.slide-dot');
+            dots.forEach((dot, idx) => {
+                if (idx === sliderIndex) {
+                    dot.classList.add('bg-white');
+                    dot.classList.remove('bg-white/40');
+                } else {
+                    dot.classList.add('bg-white/40');
+                    dot.classList.remove('bg-white');
+                }
+            });
+        }
+
+        function nextSlide() {
+            sliderIndex = (sliderIndex + 1) % totalSlides;
+            setSlide(sliderIndex);
+        }
+
+        function prevSlide() {
+            sliderIndex = (sliderIndex - 1 + totalSlides) % totalSlides;
+            setSlide(sliderIndex);
+        }
+
+        // RENDER PRODUCTS
+        function renderProducts(category) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+            
+            const filtered = category === 'all' 
+                ? PRODUCTS 
+                : PRODUCTS.filter(p => p.category === category);
+            
+            filtered.forEach(p => {
+                grid.innerHTML += `
+                    <div class="group bg-slate-50 hover:bg-white rounded-3xl p-5 border border-slate-100 hover:border-brand-100 hover:shadow-xl transition-all flex flex-col justify-between">
+                        <div>
+                            <!-- Styled graphic representing the category if image falls back -->
+                            <div class="relative rounded-2xl overflow-hidden aspect-square bg-slate-100 border border-slate-200/50 mb-4 flex items-center justify-center">
+                                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-[10px] font-extrabold text-brand-900 px-2 py-0.5 rounded-md border border-slate-100 uppercase tracking-wider">
+                                    ${p.category.replace('-', ' & ')}
+                                </span>
+                            </div>
+                            <div class="flex items-center space-x-1 mb-2 text-amberAccent-500">
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-amberAccent-500"></i>
+                                <span class="text-xs font-bold text-slate-700">${p.rating}</span>
+                            </div>
+                            <h3 class="font-bold text-brand-900 text-base group-hover:text-brand-600 transition-colors">${p.name}</h3>
+                            <p class="text-slate-500 text-xs mt-1.5 line-clamp-2">${p.description}</p>
+                        </div>
+                        <div class="mt-6 flex items-center justify-between">
+                            <span class="text-lg font-extrabold text-brand-900">₹${p.price}</span>
+                            <button onclick="addToCart('${p.id}')" class="bg-brand-50 hover:bg-brand-600 text-brand-800 hover:text-white p-2.5 rounded-xl transition-all border border-brand-100 hover:border-brand-600 flex items-center justify-center">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            lucide.createIcons();
+        }
+
+        // FILTER BUTTON TOGGLE
+        function filterProducts(category) {
+            renderProducts(category);
+            const btns = document.querySelectorAll('.cat-btn');
+            btns.forEach(btn => {
+                btn.classList.remove('bg-brand-800', 'text-white', 'active');
+                btn.classList.add('bg-brand-50', 'text-brand-800', 'hover:bg-brand-100');
+            });
+            const activeBtn = event.currentTarget;
+            activeBtn.classList.remove('bg-brand-50', 'text-brand-800', 'hover:bg-brand-100');
+            activeBtn.classList.add('bg-brand-800', 'text-white', 'active');
+        }
+
+        // PRINT CALCULATOR LOGIC
+        function calculatePrintCost() {
+            const pages = Math.max(1, parseInt(document.getElementById('calc-pages').value) || 1);
+            const style = document.getElementById('calc-type').value;
+            const sided = document.getElementById('calc-sided').value;
+            const copies = Math.max(1, parseInt(document.getElementById('calc-copies').value) || 1);
+
+            const ratePerPage = style === 'bw' ? 2 : 10;
+            let subtotal = pages * ratePerPage * copies;
+
+            // Apply 10% discount for double-sided prints
+            if (sided === 'double') {
+                subtotal *= 0.90;
+            }
+
+            document.getElementById('calculated-total').innerText = subtotal.toFixed(2);
+        }
+
+        function addPrintJobToCart() {
+            const pages = Math.max(1, parseInt(document.getElementById('calc-pages').value) || 1);
+            const styleName = document.getElementById('calc-type').value === 'bw' ? 'B&W Print' : 'Color Print';
+            const styleId = document.getElementById('calc-type').value;
+            const sidedName = document.getElementById('calc-sided').value === 'double' ? 'Double-Sided' : 'Single-Sided';
+            const copies = Math.max(1, parseInt(document.getElementById('calc-copies').value) || 1);
+            const rate = styleId === 'bw' ? 2 : 10;
+
+            const unitPrice = rate * (document.getElementById('calc-sided').value === 'double' ? 0.90 : 1);
+            const totalPrice = Math.round(pages * unitPrice * copies);
+
+            const printItem = {
+                id: `print-${Date.now()}`,
+                name: `${styleName} (${pages} Pages, ${sidedName})`,
+                price: totalPrice,
+                quantity: copies,
+                isPrint: true
+            };
+
+            cart.push(printItem);
+            updateCartUI();
+            showToast('Print estimate added to your basket!');
+        }
+
+        // ADD TO BASKET (STATIONERY ITEMS)
+        function addToCart(productId) {
+            const item = PRODUCTS.find(p => p.id === productId);
+            if (!item) return;
+
+            const existing = cart.find(c => c.id === productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    quantity: 1,
+                    isPrint: false
+                });
+            }
+            updateCartUI();
+            showToast(`Added "${item.name}" to Basket!`);
+        }
+
+        // CART LOGIC
+        function removeFromCart(cartId) {
+            cart = cart.filter(c => c.id !== cartId);
+            updateCartUI();
+            showToast('Item removed from basket.', 'warning');
+        }
+
+        function updateQuantity(cartId, delta) {
+            const item = cart.find(c => c.id === cartId);
+            if (!item) return;
+
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                cart = cart.filter(c => c.id !== cartId);
+            }
+            updateCartUI();
+        }
+
+        function clearAllCart() {
+            cart = [];
+            updateCartUI();
+            showToast('Your cart has been cleared.', 'warning');
+        }
+
+        // SYNC USER INTERFACE & BASKET ELEMENTS
+        function updateCartUI() {
+            const summaryList = document.getElementById('cart-summary-list');
+            const modalList = document.getElementById('cart-modal-list');
+            const badge = document.getElementById('cart-badge');
+
+            summaryList.innerHTML = '';
+            modalList.innerHTML = '';
+
+            let subtotal = 0;
+            let totalItemsCount = 0;
+
+            cart.forEach(item => {
+                const totalItemPrice = item.price * (item.isPrint ? 1 : item.quantity); // Print holds pre-calculated values
+                subtotal += totalItemPrice;
+                totalItemsCount += item.quantity;
+
+                // Entry for Sidebar Modal
+                modalList.innerHTML += `
+                    <div class="flex items-center justify-between border-b border-slate-50 pb-4">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm text-brand-900">${item.name}</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">₹${item.price} each</p>
+                        </div>
+                        <div class="flex items-center space-x-3 ml-4">
+                            ${!item.isPrint ? `
+                                <div class="flex items-center space-x-1 border border-slate-200 rounded-lg p-1 bg-slate-50">
+                                    <button onclick="updateQuantity('${item.id}', -1)" class="p-1 hover:bg-white text-slate-600 rounded-md transition-all"><i data-lucide="minus" class="w-3 h-3"></i></button>
+                                    <span class="text-xs font-extrabold w-6 text-center">${item.quantity}</span>
+                                    <button onclick="updateQuantity('${item.id}', 1)" class="p-1 hover:bg-white text-slate-600 rounded-md transition-all"><i data-lucide="plus" class="w-3 h-3"></i></button>
+                                </div>
+                            ` : `<span class="text-xs bg-indigo-50 border border-indigo-100 text-indigo-700 font-extrabold px-2.5 py-1 rounded-lg">Print Project</span>`}
+                            
+                            <button onclick="removeFromCart('${item.id}')" class="text-red-500 hover:text-red-700 transition-all p-1">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                // Entry for Main Checkout Panel
+                summaryList.innerHTML += `
+                    <div class="flex items-center justify-between bg-white border border-slate-100 p-4 rounded-2xl shadow-sm">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm text-brand-900">${item.name}</h4>
+                            <p class="text-xs text-slate-500 mt-1">₹${item.price} × ${item.quantity}</p>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="font-extrabold text-brand-900">₹${totalItemPrice}</span>
+                            <button onclick="removeFromCart('${item.id}')" class="text-slate-400 hover:text-red-600 transition-all">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (cart.length === 0) {
+                summaryList.innerHTML = `
+                    <div class="text-center py-10 text-slate-400 space-y-2">
+                        <i data-lucide="shopping-bag" class="w-10 h-10 mx-auto opacity-30"></i>
+                        <p class="text-sm">Your basket is empty. Add products from the catalog or printing calculator above!</p>
+                    </div>
+                `;
+                modalList.innerHTML = `
+                    <div class="text-center py-20 text-slate-400 space-y-2">
+                        <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto opacity-30"></i>
+                        <p class="text-sm">No items in your basket.</p>
+                    </div>
+                `;
+            }
+
+            // Sync Badge
+            if (totalItemsCount > 0) {
+                badge.innerText = totalItemsCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            // Calculations
+            const shipMethod = document.getElementById('shipping-method').value;
+            const deliveryCharge = shipMethod === 'delivery' ? 50 : 0;
+            const grandTotal = subtotal + deliveryCharge;
+
+            document.getElementById('summary-subtotal').innerText = subtotal.toFixed(2);
+            document.getElementById('summary-delivery-charge').innerText = deliveryCharge > 0 ? `₹${deliveryCharge.toFixed(2)}` : 'FREE';
+            document.getElementById('summary-total').innerText = grandTotal.toFixed(2);
+            document.getElementById('modal-total').innerText = grandTotal.toFixed(2);
+            document.getElementById('form-btn-total').innerText = grandTotal.toFixed(0);
+
+            lucide.createIcons();
+        }
+
+        // TOGGLE ADDRESS FIELD FOR SHIPPING
+        function toggleAddressField() {
+            const method = document.getElementById('shipping-method').value;
+            const addressBlock = document.getElementById('address-block');
+            const addressInput = document.getElementById('delivery-address');
+
+            if (method === 'delivery') {
+                addressBlock.classList.remove('hidden');
+                addressInput.setAttribute('required', 'true');
+            } else {
+                addressBlock.classList.add('hidden');
+                addressInput.removeAttribute('required');
+            }
+            updateCartUI();
+        }
+
+        // SLIDEOUT CART MODAL
+        function toggleCartModal() {
+            const modal = document.getElementById('cart-modal');
+            const inner = modal.querySelector('div');
+            
+            if (modal.classList.contains('pointer-events-none')) {
+                modal.classList.remove('pointer-events-none', 'opacity-0');
+                modal.classList.add('opacity-100');
+                inner.classList.remove('translate-x-full');
+            } else {
+                modal.classList.add('pointer-events-none', 'opacity-0');
+                modal.classList.remove('opacity-100');
+                inner.classList.add('translate-x-full');
+            }
+        }
+
+        // PLACE ORDER & GENERATE CUSTOM RECEIPT MODAL
+        function handlePlaceOrder(event) {
+            event.preventDefault();
+
+            if (cart.length === 0) {
+                showToast('Your checkout basket is empty. Please add items before placing order.', 'warning');
+                return;
+            }
+
+            // Extract customer info
+            const name = document.getElementById('customer-name').value;
+            const phone = document.getElementById('customer-phone').value;
+            const method = document.getElementById('shipping-method').value;
+            const time = document.getElementById('handover-time').value || 'Ready soon / Shop default';
+
+            // Calculations
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * (item.isPrint ? 1 : item.quantity)), 0);
+            const deliveryCharge = method === 'delivery' ? 50 : 0;
+            const grandTotal = subtotal + deliveryCharge;
+
+            // Update Receipt fields
+            document.getElementById('receipt-cust-name').innerText = name;
+            document.getElementById('receipt-cust-phone').innerText = phone;
+            document.getElementById('receipt-cust-method').innerText = method === 'pickup' ? 'Counter Pickup' : 'Home Delivery (Jamnagar)';
+            document.getElementById('receipt-cust-time').innerText = time;
+            document.getElementById('receipt-subtotal').innerText = subtotal.toFixed(2);
+            document.getElementById('receipt-delivery').innerText = deliveryCharge > 0 ? `₹${deliveryCharge.toFixed(2)}` : 'FREE';
+            document.getElementById('receipt-grandtotal').innerText = grandTotal.toFixed(2);
+            document.getElementById('receipt-id').innerText = Math.floor(1000 + Math.random() * 9000);
+
+            // Populate items list in receipt
+            const receiptItems = document.getElementById('receipt-items');
+            receiptItems.innerHTML = '';
+            cart.forEach(item => {
+                const totalItemPrice = item.price * (item.isPrint ? 1 : item.quantity);
+                receiptItems.innerHTML += `
+                    <div class="flex justify-between text-slate-700 py-1 border-b border-slate-50">
+                        <span>${item.name} <span class="text-slate-400">×${item.quantity}</span></span>
+                        <span class="font-bold text-slate-800">₹${totalItemPrice.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+
+            // Open Receipt Modal
+            openReceiptModal();
+
+            // Clear Cart & Form inputs upon completion
+            cart = [];
+            document.getElementById('checkout-form').reset();
+            toggleAddressField();
+            updateCartUI();
+        }
+
+        function openReceiptModal() {
+            const modal = document.getElementById('receipt-modal');
+            const card = document.getElementById('receipt-card');
+            
+            modal.classList.remove('pointer-events-none', 'opacity-0');
+            modal.classList.add('opacity-100');
+            card.classList.remove('scale-95');
+            card.classList.add('scale-100');
+        }
+
+        function closeReceiptModal() {
+            const modal = document.getElementById('receipt-modal');
+            const card = document.getElementById('receipt-card');
+            
+            modal.classList.add('pointer-events-none', 'opacity-0');
+            modal.classList.remove('opacity-100');
+            card.classList.add('scale-95');
+            card.classList.remove('scale-100');
+        }
+    </script>
+</body>
+</html>
